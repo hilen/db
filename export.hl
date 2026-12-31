@@ -6,8 +6,6 @@ Timestamp
 JsonValue
 json_value
 Row
-connect
-pool
 bind
 bind_array
 array_kind

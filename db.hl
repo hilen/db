@@ -4,7 +4,6 @@ import C <hilen_db.h> {
     PoolHandle = DbPool
     SessionHandle = DbSession
     QueryHandle = DbQuery
-    hl_pool(url: Text, limit: I64, timeout: I64) -> PoolHandle?
     hl_pool_retain PoolHandle
     hl_pool_drop PoolHandle
     hl_acquire PoolHandle -> SessionHandle?
@@ -28,16 +27,6 @@ import C <hilen_db.h> {
 Pool { handle: PoolHandle }
 Database { handle: SessionHandle }
 Statement { handle: QueryHandle }
-
-pool(url: Text, limit: I64, timeout_ms: I64) -> Result<Pool> = hl_pool(url, limit, timeout_ms) {
-    Some(handle) Ok(Pool { handle: handle })
-    None Err("invalid database pool settings or allocation failure")
-}
-
-connect(url: Text) -> Result<Database> {
-    single = pool(url, 1, 0)?
-    single.acquire
-}
 
 Pool {
     clone { hl_pool_retain(handle) }

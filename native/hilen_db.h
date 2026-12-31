@@ -47,12 +47,6 @@ DbCell* hl_db_next_row(DbRequest* q);
 DbPool hl_db_new(const DbDriver* driver, const char* url, int64_t limit, int64_t timeout);
 DbPool hl_sqlite_pool(const char* url, int64_t limit, int64_t timeout);
 DbPool hl_postgres_pool(const char* url, int64_t limit, int64_t timeout);
-DbPool hl_pool(const char* url, int64_t limit, int64_t timeout);
-#ifdef HILEN_POSTGRES_DEFAULT
-DbPool hl_pool(const char* url, int64_t limit, int64_t timeout) {
-    return hl_postgres_pool(url, limit, timeout);
-}
-#endif
 void hl_pool_retain(DbPool pool);
 void hl_pool_drop(DbPool pool);
 DbSession hl_acquire(DbPool pool);

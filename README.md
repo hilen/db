@@ -2,7 +2,7 @@
 
 Add `db` and the driver packages the app needs. The
 [SQLite example](https://github.com/hilen/hilen/tree/main/examples/libraries/sqlite) shows the project layout.
-When using both drivers, select each explicitly with `sqlite.open_database`
+Select a driver for every connection with `sqlite.open_database`
 or `postgres.open_database`. See the [two-driver test](https://github.com/hilen/sqlite/blob/main/tests/persistence/both.hl).
 
 ## Connections and queries
