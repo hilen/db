@@ -34,8 +34,8 @@ test-database-packages: sqlite postgres
 		case $$app in \
 			write|read|interrupt|readonly) cp $(LIBS)/sqlite/tests/persistence/$$app.hl "$$dir/main.hl" ;; \
 			sqlite) cp $(DB_TEST)/main.hl $(DB_TEST)/builder.hl $(DB_TEST)/sqlite.hl "$$dir/" ;; \
-			postgres) drivers=postgres; cp $(DB_TEST)/main.hl $(DB_TEST)/builder.hl $(LIBS)/postgres/tests/postgres/postgres.hl "$$dir/" ;; \
-			both) drivers="sqlite postgres"; cp $(LIBS)/sqlite/tests/persistence/both.hl "$$dir/main.hl" ;; \
+			postgres) drivers=postgres; cp $(DB_TEST)/main.hl $(DB_TEST)/builder.hl $(LIBS)/postgres/tests/postgres/postgres.hl $(LIBS)/postgres/tests/postgres/temporary.hl "$$dir/" ;; \
+			both) drivers="sqlite postgres"; cp $(LIBS)/postgres/tests/postgres/temporary.hl "$$dir/"; cp $(LIBS)/sqlite/tests/persistence/both.hl "$$dir/main.hl" ;; \
 		esac; \
 		printf '%s\n' '[package]' "name = 'consumer'" '[dependencies]' "db = '$$version'" > "$$dir/hilen.toml"; \
 		for driver in $$drivers; do \
